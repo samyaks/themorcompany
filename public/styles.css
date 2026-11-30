@@ -63,3 +63,22 @@ footer.site a { color: var(--muted); }
   .facts { grid-template-columns: 1fr; }
   .facts dd { margin-bottom: 8px; }
 }
+.crumbs { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
+.crumbs a { color: var(--muted); }
+.guide table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: 15px; display: block; overflow-x: auto; }
+.guide th, .guide td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+.guide th { background: #f6f8fb; }
+.guide pre { background: #f6f8fb; border: 1px solid var(--line); border-radius: 10px; padding: 14px; overflow-x: auto; font-size: 13px; line-height: 1.5; }
+.guide code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 0.9em; }
+.guide ul.task-list { list-style: none; padding-left: 0; }
+.guide ul.task-list li { padding-left: 28px; position: relative; margin-bottom: 8px; }
+.guide ul.task-list input[type="checkbox"] { position: absolute; left: 2px; top: 6px; margin: 0; }
+.guide li { margin-bottom: 6px; }
+.guide h3 { margin-top: 24px; }
+.guide-card { text-decoration: none; color: var(--ink); }
+.guide-card:hover { border-color: var(--accent); }
+.guide-card h3 { color: var(--accent); }
+.guide-cta { background: #f6f8fb; border: 1px solid var(--line); border-radius: 14px; padding: 22px; margin-top: 40px; }
+.guide-cta h2 { margin-top: 0; }
+.guide-cta p { margin: 0 0 8px; }
+.related li { margin-bottom: 6px; }
