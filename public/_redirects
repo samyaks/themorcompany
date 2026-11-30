@@ -1,0 +1,16 @@
+# Where each product's "Try" button goes. Every Try / Sign up button on the site
+# links to /go/<product>, so this file is the one place to change the target.
+# Use 302 (temporary) so browsers don't remember the old target when it changes.
+#
+# Today neither product is deployed, so the buttons stay on this site.
+# Once a product is live, swap its two lines for the commented ones under them.
+
+/go/recap     /recap/#try  302
+/go/recap/    /recap/#try  302
+# /go/recap   https://recap.themorcompany.com/  302
+# /go/recap/  https://recap.themorcompany.com/  302
+
+/go/flywheel  /flywheel/   302
+/go/flywheel/ /flywheel/   302
+# /go/flywheel  https://flywheel.themorcompany.com/  302
+# /go/flywheel/ https://flywheel.themorcompany.com/  302
