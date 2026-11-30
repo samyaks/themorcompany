@@ -12,6 +12,7 @@ Commit the generated files: Cloudflare has no build step and serves public/ as i
 """
 import html
 import json
+import shutil
 import re
 import subprocess
 from pathlib import Path
@@ -63,7 +64,7 @@ HUB_TITLE = "How small businesses get found on Google, Maps and AI answers"
 HUB_DESCRIPTION = ("Ten free, sourced guides on how local businesses get found on Google, Maps and AI answers, "
                    "one for each industry, with checklists and FAQs.")
 HUB_LEDE = (
-    "Ten free, sourced guides, one for each kind of local business. Each one starts "
+    "Ten free, sourced guides, one for each of ten kinds of local business. Each one starts "
     "with the short answer, then gives a checklist, the structured data to add and "
     "answers to the questions owners ask most."
 )
@@ -71,10 +72,16 @@ HUB_LEDE = (
 ORG = {"@type": "Organization", "name": "The Mor Company", "url": SITE + "/",
        "logo": {"@type": "ImageObject", "url": SITE + "/logo.svg"}}
 
+CTA = """      <aside class="guide-cta">
+        <h2>See how your business shows up</h2>
+        <p>Flywheel, now in early access, shows where your business appears on Google Maps and in AI answers, and what to fix.</p>
+        <p class="cta"><a class="button" href="/go/flywheel">Ask for early access</a></p>
+      </aside>"""
+
 HEADER = """  <header class="site">
     <div class="wrap">
       <a class="brand" href="/" aria-label="The Mor Company home"><img src="/logo.svg" alt="mor" height="32"></a>
-      <nav class="main" aria-label="Main"><a href="/#products">Products</a><a href="/recap/">Studio Recap</a><a href="/flywheel/" aria-current="page">Flywheel</a><a href="/contact/">Contact</a></nav>
+      <nav class="main" aria-label="Main"><a href="/#products">Products</a><a href="/recap/">Studio Recap</a><a href="/flywheel/" aria-current="true">Flywheel</a><a href="/contact/">Contact</a></nav>
     </div>
   </header>"""
 
@@ -100,10 +107,10 @@ def esc(s):
 
 
 def plain(md):
-    """Markdown inline text to plain text, for meta tags and JSON-LD."""
-    s = re.sub(r"\[([^\]]+)\]\([^)]+\)", r"\1", md)
-    s = s.replace("**", "").replace("`", "")
-    return re.sub(r"\s+", " ", s).strip()
+    """Markdown to plain text, for JSON-LD that must match the visible text."""
+    out = subprocess.run(["pandoc", "-f", "gfm", "-t", "plain", "--wrap=none"],
+                         input=md, capture_output=True, text=True, check=True).stdout
+    return re.sub(r"\s+", " ", out).strip()
 
 
 def jsonld(obj):
@@ -116,20 +123,28 @@ def parse(md_text):
     assert lines[0].startswith("# "), "first line must be the H1"
     title = lines[0][2:].strip()
     body = lines[1:]
-    # Drop the doc byline ("Nov 29, 2026 · @name"): the page shows its own date line.
-    body = [l for l in body if not re.match(r"^\w{3} \d{1,2}, \d{4} · ", l)]
+    # Drop a doc byline ("Nov 29, 2026 · @name") right under the title; the page shows its own date line.
+    head = [l for l in body[:3] if not re.match(r"^\w{3} \d{1,2}, \d{4} · ", l)]
+    body = head + body[3:]
     text = "\n".join(body).strip() + "\n"
-    paras = text.split("\n\n")
+    paras = re.split(r"\n[ \t]*\n", text)
     lede_md = paras[0].strip()
+    assert not re.match(r"^(#|-|\||```|\d+\.)", lede_md), "the guide must open with an intro paragraph"
     rest = "\n\n".join(paras[1:])
-    # FAQ pairs: bold question, then the answer (same line or the next line).
+    # FAQ: each question is a paragraph that starts with a bold question. Any paragraph
+    # that doesn't is more of the current answer.
     faq = []
-    m = re.search(r"^## FAQ\n(.*?)(?=^## |\Z)", rest, re.S | re.M)
-    if m:
-        for block in m.group(1).strip().split("\n\n"):
-            q = re.match(r"^\*\*(.+?)\*\*\s*(.*)$", block.strip(), re.S)
-            if q:
-                faq.append((plain(q.group(1)), plain(q.group(2))))
+    m = re.search(r"^##\s+FAQs?\s*$(.*?)(?=^## |\Z)", rest, re.S | re.M)
+    assert m, "the guide needs a ## FAQ section"
+    for block in re.split(r"\n[ \t]*\n", m.group(1).strip()):
+        q = re.match(r"^\*\*(.+?)\*\*\s*(.*)$", block.strip(), re.S)
+        if q:
+            assert q.group(1).strip().endswith("?"), f"FAQ question should end in ?: {q.group(1)}"
+            faq.append([q.group(1).strip(), q.group(2).strip()])
+        elif faq:
+            faq[-1][1] += "\n\n" + block.strip()
+    assert faq, "the FAQ section has no questions"
+    faq = [(plain(q), plain(a)) for q, a in faq]
     return title, lede_md, rest, faq
 
 
@@ -140,6 +155,11 @@ def pandoc(md, inline=False):
     ).stdout.strip()
     if inline:
         out = re.sub(r"^<p>(.*)</p>$", r"\1", out, flags=re.S)
+    # Let wide tables and code scroll sideways on phones without losing table semantics.
+    out = re.sub(r"<table>(.*?)</table>",
+                 r'<div class="table-scroll" tabindex="0" role="region" aria-label="Table">'
+                 r"<table>\1</table></div>", out, flags=re.S)
+    out = re.sub(r"<pre(?=[ >])", '<pre tabindex="0"', out)
     return out
 
 
@@ -149,7 +169,7 @@ def page(title, description, canonical, head_jsonld, main_html):
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>{esc(title)} | The Mor Company</title>
+  <title>{esc(title) if len(title) > 60 else esc(title) + " | The Mor Company"}</title>
   <meta name="description" content="{esc(description)}">
   <link rel="canonical" href="{canonical}">
   <meta property="og:type" content="article">
@@ -187,10 +207,18 @@ def crumb_html(items):
             links.append(f'<span aria-current="page">{esc(name)}</span>')
         else:
             links.append(f'<a href="{url.replace(SITE, "")}">{esc(name)}</a>')
-    return '      <nav class="crumbs" aria-label="Breadcrumb">' + " / ".join(links) + "</nav>"
+    sep = ' <span aria-hidden="true">/</span> '
+    return '      <nav class="crumbs" aria-label="Breadcrumb">' + sep.join(links) + "</nav>"
 
 
 def build():
+    listed = {g[0] for g in GUIDES}
+    for md in CONTENT.glob("*.md"):
+        if md.stem not in listed:
+            print(f"Warning: {md.name} is not in GUIDES, so it isn't built.")
+    # Start clean so a removed or renamed guide doesn't stay live.
+    if OUT.exists():
+        shutil.rmtree(OUT)
     data = {}
     for slug, short, description, related in GUIDES:
         assert len(description) <= 155, slug
@@ -227,11 +255,7 @@ def build():
             '      <article class="guide">',
             pandoc(d["rest"]),
             "      </article>",
-            '      <aside class="guide-cta">',
-            "        <h2>See how your business shows up</h2>",
-            "        <p>Flywheel checks where your business appears on Google Maps and in AI answers, and tells you what to fix first.</p>",
-            '        <p class="cta"><a class="button" href="/go/flywheel">Try Flywheel</a></p>',
-            "      </aside>",
+            CTA,
             "      <h2>Related guides</h2>",
             '      <ul class="related">',
             related,
@@ -261,24 +285,20 @@ def build():
     hub_main = "\n".join([
         crumb_html(base_crumbs),
         f"      <h1>{esc(HUB_TITLE)}</h1>",
-        f'      <p class="lede">{esc(HUB_LEDE)}</p>',
         f'      <p class="updated">By The Mor Company. Updated {UPDATED_LABEL}.</p>',
+        f'      <p class="lede">{esc(HUB_LEDE)}</p>',
         "      <h2>Pick your industry</h2>",
         '      <div class="cards">',
         cards,
         "      </div>",
-        "      <h2>What every guide agrees on</h2>",
+        "      <h2>What most of the guides agree on</h2>",
         "      <ul>",
-        "        <li>Your Google Business Profile comes first. The primary category matters most for the map results.</li>",
-        "        <li>Recent reviews you reply to decide who gets shortlisted, by people and by AI assistants.</li>",
+        "        <li>Start with your Google Business Profile and its primary category. Real estate agents start with Zillow and Realtor.com.</li>",
+        "        <li>Recent reviews, and your replies to them, weigh heavily when people choose who to call.</li>",
         "        <li>AI assistants read listings and directories, not only your website, so keep your name, address and phone the same everywhere.</li>",
         "        <li>Let the AI search crawlers in. An llms.txt file is optional, and Google Search ignores it.</li>",
         "      </ul>",
-        '      <aside class="guide-cta">',
-        "        <h2>See how your business shows up</h2>",
-        "        <p>Flywheel checks where your business appears on Google Maps and in AI answers, and tells you what to fix first.</p>",
-        '        <p class="cta"><a class="button" href="/go/flywheel">Try Flywheel</a></p>',
-        "      </aside>",
+        CTA,
     ])
     (OUT / "index.html").write_text(
         page(HUB_TITLE, HUB_DESCRIPTION, hub_url, "\n".join(jsonld(g) for g in hub_graph), hub_main)

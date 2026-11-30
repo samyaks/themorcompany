@@ -65,7 +65,9 @@ footer.site a { color: var(--muted); }
 }
 .crumbs { font-size: 14px; color: var(--muted); margin: 0 0 12px; }
 .crumbs a { color: var(--muted); }
-.guide table { border-collapse: collapse; width: 100%; margin: 12px 0 20px; font-size: 15px; display: block; overflow-x: auto; }
+.guide .table-scroll { overflow-x: auto; margin: 12px 0 20px; }
+.guide table { border-collapse: collapse; width: 100%; font-size: 15px; }
+.guide a { overflow-wrap: anywhere; }
 .guide th, .guide td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
 .guide th { background: #f6f8fb; }
 .guide pre { background: #f6f8fb; border: 1px solid var(--line); border-radius: 10px; padding: 14px; overflow-x: auto; font-size: 13px; line-height: 1.5; }

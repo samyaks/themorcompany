@@ -141,12 +141,12 @@
   <header class="site">
     <div class="wrap">
       <a class="brand" href="/" aria-label="The Mor Company home"><img src="/logo.svg" alt="mor" height="32"></a>
-      <nav class="main" aria-label="Main"><a href="/#products">Products</a><a href="/recap/">Studio Recap</a><a href="/flywheel/" aria-current="page">Flywheel</a><a href="/contact/">Contact</a></nav>
+      <nav class="main" aria-label="Main"><a href="/#products">Products</a><a href="/recap/">Studio Recap</a><a href="/flywheel/" aria-current="true">Flywheel</a><a href="/contact/">Contact</a></nav>
     </div>
   </header>
   <main>
     <div class="wrap">
-      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">The Mor Company</a> / <a href="/flywheel/">Flywheel</a> / <a href="/flywheel/guides/">Guides</a> / <span aria-current="page">Dental practices</span></nav>
+      <nav class="crumbs" aria-label="Breadcrumb"><a href="/">The Mor Company</a> <span aria-hidden="true">/</span> <a href="/flywheel/">Flywheel</a> <span aria-hidden="true">/</span> <a href="/flywheel/guides/">Guides</a> <span aria-hidden="true">/</span> <span aria-current="page">Dental practices</span></nav>
       <h1>How dental practices get found on Google and ChatGPT in 2026</h1>
       <p class="updated">By The Mor Company. Updated November 29, 2026.</p>
       <p class="lede">Patients still choose a dentist mostly through referrals and Google, but AI assistants now answer "best dentist near me" and treatment questions, and for dental care they cite the practice's own website more than any other source. A practice that publishes clear treatment pages, keeps its Google profile and health directories consistent, and earns steady reviews it can answer without breaking HIPAA will be found in both places.</p>
@@ -163,7 +163,7 @@
 <p>AI is now part of that check. 45% of US consumers use ChatGPT or other AI tools for local recommendations, up from 6% a year earlier (<a href="https://www.brightlocal.com/research/local-consumer-review-survey/">BrightLocal, Feb 2026</a>). But most still verify: 88% of AI users fact-check what AI tells them (<a href="https://www.brightlocal.com/research/lcrs-ai-trust/">BrightLocal, Mar 2026</a>), usually on Google.</p>
 <h2 id="where-ai-assistants-get-dental-answers">Where AI assistants get dental answers</h2>
 <p>Dental is unusual: AI leans on the practice's own site for treatment questions and on directories for vague "best dentist" questions.</p>
-<table>
+<div class="table-scroll" tabindex="0" role="region" aria-label="Table"><table>
 <thead>
 <tr class="header">
 <th>Question type</th>
@@ -188,7 +188,7 @@
 <td>Your Google Business Profile and website (<a href="https://www.brightlocal.com/research/local-ai-visibility-study/">BrightLocal, Sep 2026</a>)</td>
 </tr>
 </tbody>
-</table>
+</table></div>
 <p>So a dental practice gets the biggest return from one good page per treatment, written for patients, plus accurate listings on Google, Healthgrades and other health directories.</p>
 <h2 id="the-checklist">The checklist</h2>
 <h3 id="this-week">This week</h3>
@@ -215,7 +215,7 @@
 </ul>
 <h2 id="structured-data-to-add">Structured data to add</h2>
 <p>Use the Dentist type, which sits under LocalBusiness and MedicalBusiness. Useful properties include isAcceptingNewPatients, medicalSpecialty and healthPlanNetworkId; there is no "acceptedInsurance" property (<a href="https://schema.org/Dentist">schema.org</a>). Google requires only name and address and recommends geo, openingHoursSpecification, priceRange, telephone and url (<a href="https://developers.google.com/search/docs/appearance/structured-data/local-business">Google</a>).</p>
-<pre class="json"><code>{
+<pre tabindex="0" class="json"><code>{
   &quot;@context&quot;: &quot;https://schema.org&quot;,
   &quot;@type&quot;: &quot;Dentist&quot;,
   &quot;name&quot;: &quot;Example Family Dental&quot;,
@@ -267,8 +267,8 @@
       </article>
       <aside class="guide-cta">
         <h2>See how your business shows up</h2>
-        <p>Flywheel checks where your business appears on Google Maps and in AI answers, and tells you what to fix first.</p>
-        <p class="cta"><a class="button" href="/go/flywheel">Try Flywheel</a></p>
+        <p>Flywheel, now in early access, shows where your business appears on Google Maps and in AI answers, and what to fix.</p>
+        <p class="cta"><a class="button" href="/go/flywheel">Ask for early access</a></p>
       </aside>
       <h2>Related guides</h2>
       <ul class="related">
