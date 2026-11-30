@@ -1,17 +1,17 @@
 # Deploying themorcompany.com
 
-Cloudflare Pages deploys this repo. There is no build step: the site is the `public/` folder.
+Cloudflare deploys this repo. There is no build step: the site is the `public/` folder.
 
-## Pages project settings
+## Cloudflare setup
+The site runs as a Cloudflare Worker with static assets, connected to this repo (Workers Builds). `wrangler.jsonc` tells it to serve `public/` and to use `public/404.html` for missing pages.
 - Production branch: `main`
-- Framework preset: None
 - Build command: leave empty
-- Build output directory: `public`
+- Deploy command: `npx wrangler deploy`
 
-Every merge to `main` goes live. Every pull request gets its own preview address from Cloudflare.
+Every merge to `main` builds and goes live.
 
 ## Custom domain
-In the Pages project: Custom domains > Set up a domain > `themorcompany.com`. A domain can only be attached to one Pages project at a time, so remove it from any older project first.
+In the Worker: Settings > Domains & Routes > `themorcompany.com`. A domain can only point at one project at a time.
 
 ## Editing
 - `public/index.html` is the home page, exported from a design tool as one file. Its page markup is the JSON string inside `<script type="__bundler/template">`; colors and copy live there. Fonts, the logo and React are packed in `__bundler/manifest` and should be left as they are.

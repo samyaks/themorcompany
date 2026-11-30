@@ -1,0 +1,10 @@
+// Cloudflare Workers config: serve the static site in ./public.
+// Cloudflare builds and deploys this on every push to main.
+{
+  "name": "themorcompany",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./public",
+    "not_found_handling": "404-page"
+  }
+}
