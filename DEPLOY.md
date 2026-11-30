@@ -10,6 +10,8 @@ The site runs as a Cloudflare Worker with static assets, connected to this repo 
 
 Every merge to `main` builds and goes live.
 
+If a merge doesn't build, check that Cloudflare's GitHub app can see this repo: GitHub > Settings > Applications > Cloudflare Workers and Pages > Configure > Repository access. Then check the Worker's Settings > Builds shows this repo on `main`. Cloudflare only builds pushes made after the link is in place.
+
 ## Custom domain
 In the Worker: Settings > Domains & Routes > `themorcompany.com`. A domain can only point at one project at a time.
 
