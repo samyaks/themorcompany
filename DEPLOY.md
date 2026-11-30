@@ -21,7 +21,7 @@ In the Worker: Settings > Domains & Routes > `themorcompany.com`. A domain can o
 - `_headers` sets security headers. Any Content-Security-Policy added there must allow `blob:`, `data:` and inline scripts, or the home page won't load.
 
 ## Product buttons
-Every "Try" button on the site links to `/go/recap` or `/go/flywheel`. `public/_redirects` decides where those go, so a product going live is a one-line change there: swap the active line for the commented one under it and merge. Today they go to `/recap/#try` and `/flywheel/` because neither product is deployed yet. Planned addresses: `recap.themorcompany.com` and `flywheel.themorcompany.com`.
+Every "Try" button on the site links to `/go/recap` or `/go/flywheel`. `public/_redirects` decides where those go, so a product going live is a one-line change there: swap the two active lines for the commented ones under them and merge. Today they go to `/recap/#try` and `/flywheel/` because neither product is deployed yet. Planned addresses: `recap.themorcompany.com` and `flywheel.themorcompany.com`.
 
 ## Contact addresses on the site
 hello@, studio@ and flywheel@themorcompany.com. They receive mail only once routing is set up on the domain (for example Cloudflare Email Routing).
