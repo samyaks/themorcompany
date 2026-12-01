@@ -21,7 +21,7 @@ In the Worker: Settings > Domains & Routes > `themorcompany.com`. A domain can o
 - `_headers` sets security headers. Any Content-Security-Policy added there must allow `blob:`, `data:` and inline scripts, or the home page won't load.
 
 ## Product buttons
-Every "Try" button on the site links to `/go/recap` or `/go/flywheel`. `public/_redirects` decides where those go, so a product going live is a one-line change there: swap the two active lines for the commented ones under them and merge. Today `/go/recap` goes to `https://recap.themorcompany.com/` and `/go/flywheel` goes to `/flywheel/`, because Flywheel isn't deployed yet. Its planned address is `flywheel.themorcompany.com`.
+Every "Try" button on the site links to `/go/recap` or `/go/flywheel`. `public/_redirects` decides where those go, so a product going live is a small change there: when Flywheel is live, swap its two active lines for the commented ones under them and merge. Today `/go/recap` goes to `https://recap.themorcompany.com/` and `/go/flywheel` goes to `/flywheel/`, because Flywheel isn't deployed yet. Its planned address is `flywheel.themorcompany.com`.
 
 ## Flywheel guides
 The ten industry guides at `/flywheel/guides/` are built from the markdown in `content/guides/`. To change one, edit its `.md` file, run `python3 tools/build_guides.py` (needs pandoc) and commit both the `.md` and the generated pages. The script also rewrites `public/sitemap.xml`, so run it after adding any page. `content/` and `tools/` are not served; only `public/` is.
