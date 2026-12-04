@@ -24,7 +24,7 @@ In the Worker: Settings > Domains & Routes > `themorcompany.com`. A domain can o
 Every "Try" button on the site links to `/go/recap` or `/go/flywheel`. `public/_redirects` decides where those go, so a product going live is a small change there: when Flywheel is live, swap its two active lines for the commented ones under them and merge. Today `/go/recap` goes to `https://recap.themorcompany.com/` and `/go/flywheel` goes to `/flywheel/`, because Flywheel isn't deployed yet. Its planned address is `flywheel.themorcompany.com`.
 
 ## Flywheel guides
-The ten industry guides at `/flywheel/guides/` are built from the markdown in `content/guides/`. To change one, edit its `.md` file, run `python3 tools/build_guides.py` (needs pandoc) and commit both the `.md` and the generated pages. The script also rewrites `public/sitemap.xml`, so run it after adding any page. `content/` and `tools/` are not served; only `public/` is.
+The ten industry guides now live in the Flywheel app at https://flywheel.themorcompany.com/guides (markdown in `content/guides/` of the flywheel repo). The old `/flywheel/guides/` URLs here redirect there with a 301; see `public/_redirects`. `public/sitemap.xml` is now edited by hand.
 
 ## Contact addresses on the site
 hello@, studio@ and flywheel@themorcompany.com. They receive mail only once routing is set up on the domain (for example Cloudflare Email Routing).
