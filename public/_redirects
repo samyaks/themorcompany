@@ -2,14 +2,11 @@
 # links to /go/<product>, so this file is the one place to change the target.
 # Use 302 (temporary) so browsers don't remember the old target when it changes.
 #
-# Studio Recap is live, so its button goes to the app.
-# Flywheel isn't deployed yet, so its button stays on this site. Once it's live,
-# swap its two lines for the commented ones under them.
+# Both Studio Recap and Flywheel are live, so their buttons go to the apps.
+# The Flywheel guides stay on this site at /flywheel/.
 
 /go/recap     https://recap.themorcompany.com/  302
 /go/recap/    https://recap.themorcompany.com/  302
 
-/go/flywheel  /flywheel/   302
-/go/flywheel/ /flywheel/   302
-# /go/flywheel  https://flywheel.themorcompany.com/  302
-# /go/flywheel/ https://flywheel.themorcompany.com/  302
+/go/flywheel  https://flywheel.themorcompany.com/  302
+/go/flywheel/ https://flywheel.themorcompany.com/  302
