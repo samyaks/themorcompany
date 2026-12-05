@@ -13,3 +13,10 @@
 /go/flywheel/ /flywheel/   302
 # /go/flywheel  https://flywheel.themorcompany.com/  302
 # /go/flywheel/ https://flywheel.themorcompany.com/  302
+
+# The Flywheel guides moved to the Flywheel app. 301 (permanent) so search
+# engines move their ranking to the new pages.
+/flywheel/guides        https://flywheel.themorcompany.com/guides        301
+/flywheel/guides/       https://flywheel.themorcompany.com/guides        301
+/flywheel/guides/:slug  https://flywheel.themorcompany.com/guides/:slug  301
+/flywheel/guides/:slug/ https://flywheel.themorcompany.com/guides/:slug  301
