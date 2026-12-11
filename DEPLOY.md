@@ -21,7 +21,7 @@ In the Worker: Settings > Domains & Routes > `themorcompany.com`. A domain can o
 - `_headers` sets security headers. Any Content-Security-Policy added there must allow `blob:`, `data:` and inline scripts, or the home page won't load.
 
 ## Product buttons
-Every "Try" button on the site links to `/go/recap` or `/go/flywheel`. `public/_redirects` decides where those go, so a product going live is a small change there: when Flywheel is live, swap its two active lines for the commented ones under them and merge. Today `/go/recap` goes to `https://recap.themorcompany.com/` and `/go/flywheel` goes to `/flywheel/`, because Flywheel isn't deployed yet. Its planned address is `flywheel.themorcompany.com`.
+Every "Try" button on the site links to `/go/recap` or `/go/flywheel`. `public/_redirects` decides where those go, so changing a product's address is a small change there. Today `/go/recap` goes to `https://recap.themorcompany.com/` and `/go/flywheel` goes to `https://flywheel.themorcompany.com/`.
 
 ## Flywheel guides
 The ten industry guides now live in the Flywheel app at https://flywheel.themorcompany.com/guides (markdown in `content/guides/` of the flywheel repo). The old `/flywheel/guides/` URLs here redirect there with a 301; see `public/_redirects`. `public/sitemap.xml` is now edited by hand.
